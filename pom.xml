@@ -50,7 +50,7 @@
                             <transformers>
                                 <transformer
                                         implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>es.gimbernat.primera_prueba.Main</mainClass>
+                                    <mainClass>es.gimbernat.GitConMaven.Principal</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>
