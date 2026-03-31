@@ -21,16 +21,20 @@ public class Departamento {
     public void setLocalidad(String localidad) { this.localidad = localidad; }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Departamento)) return false;
-        Departamento d = (Departamento) o;
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Departamento d = (Departamento) obj;
         return id == d.id;
     }
 
     @Override
     public String toString() {
-        return "Departamento{id=" + id + ", nombre='" + nombre + "', localidad='" + localidad + "'}";
+        return "Departamento{" +
+                "id=" + id +
+                ", nombre='" + nombre + '\'' +
+                ", localidad='" + localidad + '\'' +
+                '}';
     }
 }
 
