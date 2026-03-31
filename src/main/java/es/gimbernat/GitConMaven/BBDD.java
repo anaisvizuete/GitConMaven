@@ -30,14 +30,13 @@ public class BBDD {
 
     public boolean insertEmployee(Employee emp) {
         try {
-            PreparedStatement ps = conn.prepareStatement("insert into empleados(nombre, salario) "+
-            "values (?, ?)");
+            PreparedStatement ps = conn.prepareStatement(
+                    "insert into empleados(nombre, salario) values (?, ?)");
             ps.setString(1, emp.getNombre());
-            ps.setDouble(2,  emp.getSalario());
+            ps.setDouble(2, emp.getSalario());
             ps.execute();
             return true;
         } catch (SQLException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
             return false;
         }
@@ -93,6 +92,70 @@ public class BBDD {
         return empleados;
     }
 
+    public boolean insertDepartamento(Departamento dep) {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "insert into departamentos(nombre, localidad) values (?, ?)");
+            ps.setString(1, dep.getNombre());
+            ps.setString(2, dep.getLocalidad());
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean updateDepartamento(Departamento dep) {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "update departamentos set nombre = ?, localidad = ? where id = ?");
+            ps.setString(1, dep.getNombre());
+            ps.setString(2, dep.getLocalidad());
+            ps.setInt(3, dep.getId());
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean deleteDepartamento(int id) {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "delete from departamentos where id = ?");
+            ps.setInt(1, id);
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public ArrayList<Departamento> consDepartamentos() {
+        ArrayList<Departamento> departamentos = new ArrayList<>();
+
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "select id, nombre, localidad from departamentos");
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Departamento dep = new Departamento(
+                        rs.getInt("id"),
+                        rs.getString("nombre"),
+                        rs.getString("localidad"));
+                departamentos.add(dep);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return departamentos;
+    }
+
     public void showError(SQLException e) {
         System.out.println("Mensaje de error: " + e.getMessage());
         System.out.println("SQLState: " + e.getSQLState());
@@ -111,7 +174,7 @@ public class BBDD {
     public Properties loadPropertiesFile() {
         Properties p = new Properties();
         try {
-            InputStream resourceAsStream = getClass().getClassLoader().getResourceAsStream("config.properties");
+            InputStream resourceAsStream = BBDD.class.getClassLoader().getResourceAsStream("config.properties");
             p.load(resourceAsStream);
         } catch (IOException e) {
             e.printStackTrace();
@@ -120,3 +183,4 @@ public class BBDD {
         return p;
     }
 }
+

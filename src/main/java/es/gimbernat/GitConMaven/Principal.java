@@ -23,6 +23,10 @@ public class Principal {
                     "Actualizar empleado",
                     "Eliminar empleado",
                     "Consultar empleados",
+                    "Insertar departamento",
+                    "Actualizar departamento",
+                    "Eliminar departamento",
+                    "Consultar departamentos",
                     "Salir"
             });
 
@@ -31,6 +35,10 @@ public class Principal {
                 case 2 -> actualizar();
                 case 3 -> eliminar();
                 case 4 -> consultar();
+                case 5 -> insertarDepartamento();
+                case 6 -> actualizarDepartamento();
+                case 7 -> eliminarDepartamento();
+                case 8 -> consultarDepartamentos();
 
             }
         } while (opc != 0);
@@ -77,5 +85,47 @@ public class Principal {
             }
         }
     }
+
+    public static void insertarDepartamento() {
+        String nombre = Utils.askText("Nombre: ");
+        String localidad = Utils.askText("Localidad: ");
+
+        Departamento dep = new Departamento(0, nombre, localidad);
+        bbdd.insertDepartamento(dep);
+
+        System.out.println("Departamento insertado");
+    }
+
+    public static void actualizarDepartamento() {
+        int id = Utils.askNum("ID del departamento: ");
+        String nombre = Utils.askText("Nuevo nombre: ");
+        String localidad = Utils.askText("Nueva localidad: ");
+
+        Departamento dep = new Departamento(id, nombre, localidad);
+        bbdd.updateDepartamento(dep);
+
+        System.out.println("Departamento actualizado");
+    }
+
+    public static void eliminarDepartamento() {
+        int id = Utils.askNum("ID del departamento a eliminar: ");
+
+        bbdd.deleteDepartamento(id);
+
+        System.out.println("Departamento eliminado");
+    }
+
+    public static void consultarDepartamentos() {
+        ArrayList<Departamento> departamentos = bbdd.consDepartamentos();
+
+        if (departamentos.isEmpty()) {
+            System.out.println("No hay departamentos");
+        } else {
+            for (Departamento dep : departamentos) {
+                System.out.println(dep);
+            }
+        }
+    }
+
 
 }

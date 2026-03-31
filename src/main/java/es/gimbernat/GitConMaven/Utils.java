@@ -200,5 +200,5 @@ public class Utils {
         int day = Integer.parseInt(dataPiece[2]);
         return LocalDate.of(year, month, day);
     }
-    
+
 }
