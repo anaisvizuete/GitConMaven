@@ -9,6 +9,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Properties;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.*;
+
 
 public class BBDD {
     private Connection conn;
@@ -119,4 +123,67 @@ public class BBDD {
         }
         return p;
     }
+
+    public boolean insertDepartamento(Departamento dep) {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "insert into departamentos(nombre, localidad) values (?, ?)");
+            ps.setString(1, dep.getNombre());
+            ps.setString(2, dep.getLocalidad());
+            ps.execute();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
+    }
+
+    public boolean updateDepartamento(Departamento dep) {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "update departamentos set nombre = ?, localidad = ? where id = ?");
+            ps.setString(1, dep.getNombre());
+            ps.setString(2, dep.getLocalidad());  // ← localidad
+            ps.setInt(3, dep.getId());
+            ps.execute();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
+    }
+
+    public boolean deleteDepartamento(int id) {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "delete from departamentos where id = ?");
+            ps.setInt(1, id);
+            ps.execute();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
+    }
+
+    public boolean selectAllDepartamentos() {
+        try {
+            PreparedStatement ps = conn.prepareStatement(
+                    "select * from departamentos");
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Departamento dep = new Departamento(
+                        rs.getInt("id"),
+                        rs.getString("nombre"),
+                        rs.getString("localidad")  // ← localidad
+                );
+                System.out.println(dep);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
+    }
+
 }
